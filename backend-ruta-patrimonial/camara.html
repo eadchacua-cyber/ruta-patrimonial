@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cámara - Ruta Patrimonial</title>
+</head>
+<body>
+  <h2>Subir foto a un sitio</h2>
+
+  <label>UUID del sitio:</label><br />
+  <input id="sitioId" type="text" placeholder="ej. 123e4567-e89b-12d3-a456-426614174000" size="45" /><br /><br />
+
+  <label>Token Bearer:</label><br />
+  <input id="token" type="text" placeholder="pega tu token aquí" size="45" /><br /><br />
+
+  <input id="fotoInput" type="file" accept="image/*" capture="environment" /><br /><br />
+
+  <button id="btnSubir" type="button">Subir foto</button>
+
+  <pre id="resultado"></pre>
+
+  <script>
+    document.getElementById("btnSubir").addEventListener("click", async () => {
+      const sitioId = document.getElementById("sitioId").value.trim();
+      const token = document.getElementById("token").value.trim();
+      const archivo = document.getElementById("fotoInput").files[0];
+      const resultado = document.getElementById("resultado");
+
+      if (!sitioId || !archivo) {
+        resultado.textContent = "Ingresa el UUID del sitio y selecciona o toma una foto.";
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("foto", archivo);
+
+      const headers = {};
+      if (token) {
+        headers["Authorization"] = `Bearer ${token}`;
+      }
+
+      try {
+        const resp = await fetch(`http://127.0.0.1:8000/api/sitios/${sitioId}/foto/`, {
+          method: "POST",
+          headers,
+          body: formData,
+        });
+        const data = await resp.text();
+        resultado.textContent = `HTTP ${resp.status}\n${data}`;
+      } catch (err) {
+        resultado.textContent = `Error de red: ${err.message}`;
+      }
+    });
+  </script>
+</body>
+</html>
