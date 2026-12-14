@@ -1,5 +1,5 @@
 from django.apps import AppConfig
 
 
-class NucleoConfig(AppConfig):
+class SitiosConfig(AppConfig):
     name = 'apps.sitios'
