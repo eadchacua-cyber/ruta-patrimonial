@@ -1,5 +1,5 @@
 from django.apps import AppConfig
 
 
-class NucleoConfig(AppConfig):
+class CuentasConfig(AppConfig):
     name = 'apps.cuentas'
